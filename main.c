@@ -9,27 +9,40 @@ typedef struct {
 int main(void)
 {
     Item items[5];
-    int i;
-    for (i = 0; i < 5; i++)
+    Item *item_ptr;
+    int index;
+
+    for (index = 0; index < 5; index++)
     {
-        scanf("%d %d %d", &items[i].id, &items[i].price, &items[i].qty);
+        item_ptr = &items[index];
+        scanf("%d %d %d",
+              &item_ptr->id,
+              &item_ptr->price,
+              &item_ptr->qty);
     }
 
     int total = 0;
-    int max_val = items[0].price * items[0].qty;
-    int max_id = items[0].id;
 
-    for (i = 0; i < 5; i++)
+    item_ptr = &items[0];
+    int max_val = item_ptr->price * item_ptr->qty;
+    int max_id = item_ptr->id;
+
+    for (index = 0; index < 5; index++)
     {
-        int val = items[i].price * items[i].qty;
-        total += val;
-        if (val > max_val)
+        item_ptr = &items[index];
+
+        int value = item_ptr->price * item_ptr->qty;
+
+        total += value;
+
+        if (value > max_val)
         {
-            max_val = val;
-            max_id = items[i].id;
+            max_val = value;
+            max_id = item_ptr->id;
         }
     }
 
     printf("total=%d max_id=%d\n", total, max_id);
+
     return 0;
 }
